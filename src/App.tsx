@@ -10,7 +10,7 @@ import LanguageProvider from '@/LanguageProvider';
 export default function App() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-obsidian-900 text-neutral-200 antialiased selection:bg-gold-400/30 selection:text-gold-200 relative">
+      <div className="min-h-screen bg-paper text-ink antialiased">
         <Navbar />
         <main>
           <Hero />

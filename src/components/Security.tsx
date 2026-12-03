@@ -1,6 +1,7 @@
 import { ShieldCheck, Server, FileCheck, Lock, Eye, Scale } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useLanguage } from '@/i18n';
+import SectionHeader from './SectionHeader';
 
 interface SecurityPointItem {
   icon: LucideIcon;
@@ -96,83 +97,50 @@ const SECURITY_DATA: Record<'en' | 'ar', {
   },
 };
 
+const STAT_VALUES = ['RLS', 'RTL', 'Pilot'];
+
 export default function Security() {
   const { lang } = useLanguage();
-  const isArabic = lang === 'ar';
   const copy = SECURITY_DATA[lang];
 
   return (
-    <section 
-      id="security" 
-      dir={isArabic ? 'rtl' : 'ltr'} 
-      className="relative py-32 bg-[#080808] overflow-hidden transform-gpu"
-    >
-      <div className="absolute inset-0 grid-pattern opacity-10 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-gold-400/5 rounded-full blur-[160px] pointer-events-none transform-gpu" />
+    <section id="security" aria-labelledby="security-title" className="bg-pine-night py-24 text-white lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHeader
+          id="security-title"
+          tone="dark"
+          label={copy.eyebrow}
+          title={`${copy.title} ${copy.highlight}`}
+          description={copy.description}
+        />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left — messaging */}
-          <div className="flex flex-col gap-6 lg:sticky lg:top-32">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-gold-400/20 w-fit">
-              <ShieldCheck className="w-4 h-4 text-gold-400" />
-              <span className="text-xs font-medium text-gold-400 tracking-[0.15em] uppercase">
-                {copy.eyebrow}
-              </span>
+        <dl className="mt-12 grid grid-cols-3 divide-x divide-white/15 border-y border-white/15 rtl:divide-x-reverse">
+          {copy.stats.map((label, index) => (
+            <div key={label} className="px-4 py-5 first:ps-0 sm:px-6">
+              <dt className="text-xs text-white/65 sm:text-sm">{label}</dt>
+              <dd className="mt-1 font-kufi text-xl font-semibold sm:text-2xl" lang="en">
+                {STAT_VALUES[index]}
+              </dd>
             </div>
+          ))}
+        </dl>
 
-            <h2 className="text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
-              {copy.title}
-              <br />
-              <span className="gold-text">{copy.highlight}</span>
-            </h2>
-
-            <p className="text-lg text-neutral-400 leading-relaxed font-normal">
-              {copy.description}
-            </p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 pt-6">
-              <div className="p-5 rounded-2xl glass border border-white/10 hover:border-gold-400/30 transition-all duration-300 transform-gpu group">
-                <div className="text-3xl font-bold gold-text tracking-tight group-hover:scale-105 transition-transform">RLS</div>
-                <div className="text-xs text-neutral-400 mt-1 font-medium">{copy.stats[0]}</div>
-              </div>
-              <div className="p-5 rounded-2xl glass border border-white/10 hover:border-gold-400/30 transition-all duration-300 transform-gpu group">
-                <div className="text-3xl font-bold gold-text tracking-tight group-hover:scale-105 transition-transform">RTL</div>
-                <div className="text-xs text-neutral-400 mt-1 font-medium">{copy.stats[1]}</div>
-              </div>
-              <div className="p-5 rounded-2xl glass border border-white/10 hover:border-gold-400/30 transition-all duration-300 transform-gpu group">
-                <div className="text-3xl font-bold gold-text tracking-tight group-hover:scale-105 transition-transform">Pilot</div>
-                <div className="text-xs text-neutral-400 mt-1 font-medium">{copy.stats[2]}</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right — security points grid */}
-          <div className="grid sm:grid-cols-2 gap-4">
-            {copy.items.map((point) => {
-              const Icon = point.icon;
-              return (
-                <div
-                  key={point.title}
-                  className="group p-6 rounded-3xl glass border border-white/10 bg-neutral-900/40 hover:bg-neutral-900/80 hover:border-gold-400/40 transition-all duration-300 hover:-translate-y-1 transform-gpu shadow-xl flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-12 h-12 rounded-2xl bg-gold-400/10 border border-gold-400/20 flex items-center justify-center mb-5 group-hover:bg-gold-400/20 group-hover:glow-gold transition-all duration-300">
-                      <Icon className="w-6 h-6 text-gold-400" />
-                    </div>
-                    <h3 className="text-lg font-bold text-white mb-2 group-hover:text-gold-300 transition-colors">
-                      {point.title}
-                    </h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed font-normal">
-                      {point.description}
-                    </p>
-                  </div>
+        <ul className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {copy.items.map((point) => {
+            const Icon = point.icon;
+            return (
+              <li key={point.title} className="flex gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-[#B9A9FF]">
+                  <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold leading-7 text-white">{point.title}</h3>
+                  <p className="mt-1.5 text-sm leading-7 text-white/70">{point.description}</p>
                 </div>
-              );
-            })}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

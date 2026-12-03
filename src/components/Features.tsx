@@ -8,12 +8,12 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useLanguage } from '@/i18n';
+import SectionHeader from './SectionHeader';
 
 interface FeatureItem {
   icon: LucideIcon;
   title: string;
   description: string;
-  highlight?: boolean;
 }
 
 const FEATURES_DATA: Record<'en' | 'ar', {
@@ -33,7 +33,6 @@ const FEATURES_DATA: Record<'en' | 'ar', {
         icon: Bot,
         title: 'Workflow Mapping',
         description: 'Identify repetitive steps, owners, inputs, and approval points before deciding what should be automated.',
-        highlight: true,
       },
       {
         icon: Languages,
@@ -44,7 +43,6 @@ const FEATURES_DATA: Record<'en' | 'ar', {
         icon: ShieldCheck,
         title: 'Privacy-Aware Architecture',
         description: 'Start with data classification, minimum-access rules, and deployment requirements before connecting operational information.',
-        highlight: true,
       },
       {
         icon: Brain,
@@ -73,7 +71,6 @@ const FEATURES_DATA: Record<'en' | 'ar', {
         icon: Bot,
         title: 'رسم مسار العمل',
         description: 'تحديد الخطوات المتكررة والمسؤولين والمدخلات ونقاط الاعتماد قبل تقرير ما يستحق الأتمتة.',
-        highlight: true,
       },
       {
         icon: Languages,
@@ -84,7 +81,6 @@ const FEATURES_DATA: Record<'en' | 'ar', {
         icon: ShieldCheck,
         title: 'بنية تراعي الخصوصية',
         description: 'البدء بتصنيف البيانات، والحد الأدنى من الصلاحيات، ومتطلبات الاستضافة قبل ربط أي معلومات تشغيلية.',
-        highlight: true,
       },
       {
         icon: Brain,
@@ -105,100 +101,32 @@ const FEATURES_DATA: Record<'en' | 'ar', {
   }
 };
 
-function FeatureCard({ feature }: { feature: FeatureItem }) {
-  const Icon = feature.icon;
-  return (
-    <div
-      className={`group relative p-8 rounded-3xl transition-all duration-300 hover:-translate-y-1 transform-gpu ${
-        feature.highlight
-          ? 'glass-strong border border-gold-400/20 hover:border-gold-400/40 shadow-xl'
-          : 'glass border border-white/10 hover:border-white/25 shadow-lg'
-      }`}
-    >
-      {/* Hover glow */}
-      <div
-        className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none transform-gpu ${
-          feature.highlight ? 'bg-gold-400/5' : 'bg-white/[0.02]'
-        }`}
-      />
-
-      {/* Icon */}
-      <div className="relative mb-6">
-        <div
-          className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
-            feature.highlight
-              ? 'bg-gradient-to-br from-gold-400/20 to-gold-600/10 group-hover:glow-gold'
-              : 'bg-white/5 group-hover:bg-gold-400/10'
-          }`}
-        >
-          <Icon
-            className={`w-7 h-7 ${
-              feature.highlight ? 'text-gold-400' : 'text-neutral-300 group-hover:text-gold-400'
-            } transition-colors duration-300`}
-          />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="relative">
-        <h3 className="text-xl font-bold text-white mb-3 leading-snug group-hover:text-gold-300 transition-colors">
-          {feature.title}
-        </h3>
-        <p className="text-sm text-neutral-400 leading-relaxed font-normal">
-          {feature.description}
-        </p>
-      </div>
-
-      {/* Bottom border accent */}
-      <div
-        className={`absolute bottom-0 left-8 right-8 h-[2px] transition-all duration-300 ${
-          feature.highlight
-            ? 'bg-gradient-to-r from-transparent via-gold-400/50 to-transparent'
-            : 'bg-gradient-to-r from-transparent via-white/10 to-transparent'
-        }`}
-      />
-    </div>
-  );
-}
-
 export default function Features() {
   const { lang } = useLanguage();
-  const isArabic = lang === 'ar';
   const copy = FEATURES_DATA[lang];
 
   return (
-    <section 
-      id="capabilities" 
-      dir={isArabic ? 'rtl' : 'ltr'} 
-      className="relative py-32 bg-[#0a0a0a] overflow-hidden transform-gpu"
-    >
-      <div className="absolute inset-0 grid-pattern opacity-15 pointer-events-none" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gold-400/5 rounded-full blur-[160px] pointer-events-none transform-gpu" />
+    <section id="capabilities" aria-labelledby="capabilities-title" className="border-y border-rule bg-sheet py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <SectionHeader
+          id="capabilities-title"
+          label={copy.eyebrow}
+          title={`${copy.title} ${copy.highlight}`}
+          description={copy.description}
+        />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
-        {/* Section header */}
-        <div className="flex flex-col items-center text-center mb-20 gap-4">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-gold-400/20">
-            <span className="text-xs font-medium text-gold-400 tracking-[0.15em] uppercase">
-              {copy.eyebrow}
-            </span>
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-white tracking-tight max-w-3xl leading-tight">
-            {copy.title}
-            <br />
-            <span className="gold-text">{copy.highlight}</span>
-          </h2>
-          <p className="text-lg text-neutral-400 max-w-2xl leading-relaxed">
-            {copy.description}
-          </p>
-        </div>
-
-        {/* Feature grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {copy.items.map((feature, index) => (
-            <FeatureCard key={`feature-${index}`} feature={feature} />
-          ))}
-        </div>
+        <ul className="mt-16 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {copy.items.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <li key={feature.title} className="group border-t border-rule py-8">
+                <Icon className="h-6 w-6 text-pine transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <h3 className="mt-5 text-lg font-semibold leading-8 text-ink">{feature.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-7 text-muted">{feature.description}</p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

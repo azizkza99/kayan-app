@@ -15,13 +15,13 @@ Kayan helps teams explore repetitive-process automation before committing to a p
 - Tailwind CSS 3
 - Supabase JavaScript client
 - PostgreSQL and Row Level Security
-- Spline web component
+- Self-hosted Noto Kufi Arabic and IBM Plex Sans Arabic (Fontsource)
 - Vercel
 
 ## Key Features
 
 - Complete Arabic/English RTL/LTR switching
-- Responsive interface with an optional desktop 3D scene
+- Responsive interface with an animated sample transaction that is stamped through four checkpoints
 - Structured automation-pilot methodology and use cases
 - Accessible navigation, localized form states, and feedback
 - Supabase-backed inquiry submission
