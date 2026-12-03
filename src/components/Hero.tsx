@@ -41,7 +41,7 @@ export default function Hero() {
       dir={isArabic ? 'rtl' : 'ltr'}
       aria-labelledby="hero-heading"
       id="top"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#060606] pb-20 pt-28 sm:pb-24 sm:pt-32 lg:py-28 transform-gpu"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#060606] pb-20 pt-40 sm:pb-24 sm:pt-36 lg:py-28 transform-gpu"
     >
       {/* Background Ambience Layers */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#060606]" />

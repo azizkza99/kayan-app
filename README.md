@@ -59,10 +59,8 @@ The frontend currently includes the project's public publishable key as a fallba
 ## Quality Checks
 
 ```bash
-npm run typecheck
-npm run lint
-npm run build
-npm audit --omit=dev
+npm run check          # typecheck, lint with zero warnings, production build
+npm audit
 ```
 
 ## Status
