@@ -1,6 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import {
-  ArrowRight,
   CheckCircle2,
   Loader2,
   AlertCircle,
@@ -93,230 +92,143 @@ export default function DemoForm() {
     }
   };
 
-  return (
-    <section id="contact" className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-obsidian-900" />
-      <div className="absolute inset-0 grid-pattern opacity-20" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gold-400/5 rounded-full blur-[180px]" />
+  const fieldClass =
+    'w-full rounded-md border border-rule bg-sheet px-4 py-3 text-ink placeholder:text-muted/70 transition-colors hover:border-muted focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/15';
+  const orgOptions = [
+    { id: 'corporate' as const, label: t.corporate, Icon: Building2 },
+    { id: 'government' as const, label: t.government, Icon: Landmark },
+  ];
 
-      <div className="relative max-w-3xl mx-auto px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col items-center text-center mb-12 gap-4">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass">
-            <span className="text-xs font-medium text-gold-400 tracking-[0.15em] uppercase">
-              {t.eyebrow}
-            </span>
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
-            {t.title}
-            <span className="gold-text"> {t.highlight}</span>
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="py-24 lg:py-32">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:px-8">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="text-sm font-medium text-stamp">{t.eyebrow}</p>
+          <h2 id="contact-title" className="mt-3 text-[1.85rem] font-bold leading-[1.45] text-ink sm:text-[2.4rem]">
+            {t.title} {t.highlight}
           </h2>
-          <p className="text-lg text-neutral-400 max-w-xl">
-            {t.description}
-          </p>
+          <p className="mt-5 max-w-md text-base leading-8 text-muted">{t.description}</p>
         </div>
 
-        {/* Form card */}
-        <div className="relative">
-          <div className="absolute -inset-px rounded-[2rem] bg-gradient-to-b from-gold-400/20 via-transparent to-transparent" />
-
-          <div className="relative glass-strong rounded-[2rem] p-8 lg:p-10">
-            {state === 'success' ? (
-              <div className="flex flex-col items-center text-center py-12 gap-6 animate-fade-in">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-gold-400/20 to-gold-600/10 flex items-center justify-center glow-gold">
-                  <CheckCircle2 className="w-10 h-10 text-gold-400" />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-2xl font-semibold text-white">{t.success}</h3>
-                  <p className="text-neutral-400 max-w-md">
-                    {t.successText}
-                  </p>
-                </div>
-                <button
-                  onClick={() => setState('idle')}
-                  className="text-sm text-gold-400 hover:text-gold-300 transition-colors font-medium"
-                >
-                  {t.another}
-                </button>
+        <div className="rounded-lg border border-rule bg-sheet shadow-sheet">
+          {state === 'success' ? (
+            <div className="flex flex-col items-center gap-6 px-6 py-16 text-center sm:px-10">
+              <span
+                className="stamp-land flex h-28 w-28 items-center justify-center rounded-full border-[3px] border-stamp text-stamp"
+                style={{ '--tilt': '-8deg' } as CSSProperties}
+              >
+                <span className="flex h-[5.6rem] w-[5.6rem] flex-col items-center justify-center rounded-full border border-dashed border-stamp/70">
+                  <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+                  <span className="mt-1 text-xs font-semibold">{lang === 'ar' ? 'تم الاستلام' : 'Received'}</span>
+                </span>
+              </span>
+              <div role="status" className="flex flex-col gap-2">
+                <h3 className="text-2xl font-bold text-ink">{t.success}</h3>
+                <p className="max-w-md text-muted">{t.successText}</p>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6" aria-busy={state === 'loading'}>
-                {/* Organization type toggle */}
-                <div className="flex flex-col gap-3">
-                  <label className="text-sm font-medium text-neutral-300">
-                    {t.organizationType}
-                  </label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setOrgType('corporate')}
-                      className={`flex items-center gap-3 px-5 py-4 rounded-2xl border transition-all duration-300 ${
-                        orgType === 'corporate'
-                          ? 'glass-strong border-gold-400/40 glow-gold'
-                          : 'glass border-white/10 hover:border-white/20'
-                      }`}
-                    >
-                      <Building2
-                        className={`w-5 h-5 ${
-                          orgType === 'corporate' ? 'text-gold-400' : 'text-neutral-500'
-                        }`}
-                      />
-                      <span
-                        className={`text-sm font-medium ${
-                          orgType === 'corporate' ? 'text-white' : 'text-neutral-400'
+              <button
+                type="button"
+                onClick={() => setState('idle')}
+                className="rounded-md text-sm font-medium text-pine underline decoration-pine/30 underline-offset-4 hover:decoration-pine"
+              >
+                {t.another}
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6 p-6 sm:p-10" aria-busy={state === 'loading'}>
+              <fieldset className="flex flex-col gap-3">
+                <legend className="mb-3 text-sm font-medium text-ink">{t.organizationType}</legend>
+                <div className="grid grid-cols-2 gap-3">
+                  {orgOptions.map(({ id, label, Icon }) => {
+                    const active = orgType === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setOrgType(id)}
+                        className={`flex items-center gap-3 rounded-md border px-4 py-3.5 text-sm font-medium transition-colors ${
+                          active ? 'border-pine bg-pine-wash text-pine-deep' : 'border-rule text-muted hover:border-muted hover:text-ink'
                         }`}
                       >
-                        {t.corporate}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setOrgType('government')}
-                      className={`flex items-center gap-3 px-5 py-4 rounded-2xl border transition-all duration-300 ${
-                        orgType === 'government'
-                          ? 'glass-strong border-gold-400/40 glow-gold'
-                          : 'glass border-white/10 hover:border-white/20'
-                      }`}
-                    >
-                      <Landmark
-                        className={`w-5 h-5 ${
-                          orgType === 'government' ? 'text-gold-400' : 'text-neutral-500'
-                        }`}
-                      />
-                      <span
-                        className={`text-sm font-medium ${
-                          orgType === 'government' ? 'text-white' : 'text-neutral-400'
-                        }`}
-                      >
-                        {t.government}
-                      </span>
-                    </button>
-                  </div>
+                        <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
+              </fieldset>
 
-                {/* Name + Email */}
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="full_name" className="text-sm font-medium text-neutral-300">
-                      {t.fullName} <span className="text-gold-400">*</span>
-                    </label>
-                    <input
-                      id="full_name"
-                      name="full_name"
-                      type="text"
-                      required
-                      placeholder={t.namePlaceholder}
-                      autoComplete="name"
-                      maxLength={120}
-                      className="px-5 py-3.5 rounded-2xl bg-obsidian-800 border border-white/10 text-white placeholder:text-neutral-600 focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-400/10 transition-all duration-300"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="work_email" className="text-sm font-medium text-neutral-300">
-                      {t.workEmail} <span className="text-gold-400">*</span>
-                    </label>
-                    <input
-                      id="work_email"
-                      name="work_email"
-                      type="email"
-                      required
-                      placeholder="ahmed@company.sa"
-                      autoComplete="email"
-                      maxLength={254}
-                      className="px-5 py-3.5 rounded-2xl bg-obsidian-800 border border-white/10 text-white placeholder:text-neutral-600 focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-400/10 transition-all duration-300"
-                    />
-                  </div>
-                </div>
-
-                {/* Organization + Team size */}
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="organization" className="text-sm font-medium text-neutral-300">
-                      {t.organization} <span className="text-gold-400">*</span>
-                    </label>
-                    <input
-                      id="organization"
-                      name="organization"
-                      type="text"
-                      required
-                      placeholder={t.orgPlaceholder}
-                      autoComplete="organization"
-                      maxLength={160}
-                      className="px-5 py-3.5 rounded-2xl bg-obsidian-800 border border-white/10 text-white placeholder:text-neutral-600 focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-400/10 transition-all duration-300"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="team_size" className="text-sm font-medium text-neutral-300">
-                      {t.teamSize} <span className="text-gold-400">*</span>
-                    </label>
-                    <select
-                      id="team_size"
-                      name="team_size"
-                      required
-                      defaultValue=""
-                      className="px-5 py-3.5 rounded-2xl bg-obsidian-800 border border-white/10 text-white focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-400/10 transition-all duration-300 [&>option]:bg-obsidian-800"
-                    >
-                      <option value="" disabled>
-                        {t.select}
-                      </option>
-                      {t.sizes.map((size) => (
-                        <option key={size} value={size}>
-                          {size}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Message */}
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="text-sm font-medium text-neutral-300">
-                    {t.message}
+                  <label htmlFor="full_name" className="text-sm font-medium text-ink">
+                    {t.fullName} <span className="text-stamp" aria-hidden="true">*</span>
                   </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    placeholder={t.messagePlaceholder}
-                    maxLength={2000}
-                    className="px-5 py-3.5 rounded-2xl bg-obsidian-800 border border-white/10 text-white placeholder:text-neutral-600 focus:border-gold-400/40 focus:outline-none focus:ring-2 focus:ring-gold-400/10 transition-all duration-300 resize-none"
-                  />
+                  <input id="full_name" name="full_name" type="text" required placeholder={t.namePlaceholder} autoComplete="name" maxLength={120} className={fieldClass} />
                 </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="work_email" className="text-sm font-medium text-ink">
+                    {t.workEmail} <span className="text-stamp" aria-hidden="true">*</span>
+                  </label>
+                  <input id="work_email" name="work_email" type="email" dir="ltr" required placeholder="name@company.sa" autoComplete="email" maxLength={254} className={`${fieldClass} text-start rtl:text-right`} />
+                </div>
+              </div>
 
-                {/* Error message */}
-                {state === 'error' && (
-                  <div role="alert" aria-live="polite" className="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-red-500/10 border border-red-500/20 animate-fade-in">
-                    <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0" />
-                    <p className="text-sm text-red-300">{errorMsg}</p>
-                  </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="organization" className="text-sm font-medium text-ink">
+                    {t.organization} <span className="text-stamp" aria-hidden="true">*</span>
+                  </label>
+                  <input id="organization" name="organization" type="text" required placeholder={t.orgPlaceholder} autoComplete="organization" maxLength={160} className={fieldClass} />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="team_size" className="text-sm font-medium text-ink">
+                    {t.teamSize} <span className="text-stamp" aria-hidden="true">*</span>
+                  </label>
+                  <select id="team_size" name="team_size" required defaultValue="" className={fieldClass}>
+                    <option value="" disabled>
+                      {t.select}
+                    </option>
+                    {t.sizes.map((size) => (
+                      <option key={size} value={size}>
+                        {size}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <label htmlFor="message" className="text-sm font-medium text-ink">
+                  {t.message}
+                </label>
+                <textarea id="message" name="message" rows={4} placeholder={t.messagePlaceholder} maxLength={2000} className={`${fieldClass} resize-none`} />
+              </div>
+
+              {state === 'error' && (
+                <div role="alert" className="rise-in flex items-center gap-3 rounded-md border border-red-700/25 bg-red-50 px-4 py-3">
+                  <AlertCircle className="h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
+                  <p className="text-sm text-red-800">{errorMsg}</p>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={state === 'loading'}
+                className="mt-1 flex items-center justify-center gap-2 rounded-md bg-pine px-8 py-3.5 font-medium text-white transition-colors hover:bg-pine-deep active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {state === 'loading' ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                    {t.submitting}
+                  </>
+                ) : (
+                  t.submit
                 )}
-
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={state === 'loading'}
-                  className="group relative px-8 py-4 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-900 font-semibold overflow-hidden transition-all duration-300 hover:glow-gold-strong hover:scale-[1.01] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
-                >
-                  {state === 'loading' ? (
-                    <>
-                      <Loader2 className="w-5 h-5 animate-spin" />
-                      {t.submitting}
-                    </>
-                  ) : (
-                    <>
-                      {t.submit}
-                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-                    </>
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-r from-gold-300 to-gold-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </button>
-
-                <p className="text-xs text-neutral-500 text-center">
-                  {t.consent}
-                </p>
-              </form>
-            )}
-          </div>
+              </button>
+              <p className="text-xs leading-6 text-muted">{t.consent}</p>
+            </form>
+          )}
         </div>
       </div>
     </section>
